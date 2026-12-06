@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malla Interactiva — Ingeniería Comercial UTFSM (Plan 6607)</title>
+  <meta name="description" content="Malla curricular interactiva de Ingeniería Comercial UTFSM (Plan 6607). Marca tus ramos aprobados y en curso; tu avance se guarda automáticamente en tu navegador.">
+  <meta property="og:title" content="Malla Interactiva Ingeniería Comercial 6607 — UTFSM">
+  <meta property="og:description" content="Simula tu avance curricular, prerrequisitos y créditos SCT. Tu progreso queda guardado automáticamente en tu dispositivo.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%2321598f'/><path d='M14 18h36v8H14zm0 12h22v8H14zm0 12h36v8H14z' fill='%23fff'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Saltar a la malla curricular</a>
+
+  <header class="top-header">
+    <h1 class="page-title">Malla Interactiva Ingeniería Comercial 6607</h1>
+    <div class="header-meta">
+      <span id="program-label" class="student-badge">Ingeniería Comercial (Plan 6607) · UTFSM Casa Central Valparaíso</span>
+    </div>
+
+    <div class="toolbar" role="toolbar" aria-label="Acciones de la malla">
+      <button type="button" id="btn-clear-all" class="btn-tool">
+        Limpiar todo
+      </button>
+      <button type="button" id="btn-approve-all" class="btn-tool">
+        Aprobar todo
+      </button>
+      <button type="button" id="btn-mode-toggle" class="btn-tool" aria-pressed="false">
+        Modo Clic: Aprobar ramo
+      </button>
+    </div>
+
+    <div id="hint-bar" class="hint-bar"></div>
+  </header>
+
+  <main id="main-content" class="malla-scroll-container" tabindex="-1">
+    <div id="malla-grid" class="malla-grid"></div>
+  </main>
+
+  <footer class="bottom-footer">
+    <ul id="category-legend" class="category-legend" role="list" aria-label="Áreas de formación (haz clic para filtrar)"></ul>
+
+    <div class="state-legend" aria-label="Estados visuales de asignaturas">
+      <span class="state-chip"><span class="swatch swatch-approved" aria-hidden="true"></span> Aprobado</span>
+      <span class="state-chip"><span class="swatch swatch-in-progress" aria-hidden="true"></span> En curso</span>
+      <span class="state-chip"><span class="swatch swatch-unlocked" aria-hidden="true"></span> Disponible</span>
+      <span class="state-chip"><span class="swatch swatch-locked" aria-hidden="true"></span> Bloqueado</span>
+      <span class="state-chip"><span class="swatch swatch-estimated" aria-hidden="true">5*</span> Crédito SCT intuido (0 en PDF)</span>
+    </div>
+
+    <div id="stats-summary" class="stats-summary"></div>
+    <div id="milestones-row" class="milestones-row"></div>
+  </footer>
+
+  <div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
