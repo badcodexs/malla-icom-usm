@@ -32,7 +32,11 @@
   const cardElements = new Map();
 
   const DEFAULT_HINT =
-    'Clic izquierdo: aprobar / desaprobar · Clic derecho: marcar "En curso" · Tu progreso se guarda automáticamente en este navegador.';
+    'Toca o haz clic para aprobar · Usa "Modo Clic" o clic derecho para marcar "En curso" · Tu avance se guarda automáticamente.';
+
+  function supportsHover() {
+    return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  }
 
   function loadJSON(key, fallback) {
     try {
@@ -266,9 +270,15 @@
       e.preventDefault();
       toggleInProgress(course.id);
     });
-    btn.addEventListener('mouseenter', () => highlightRelations(course.id));
-    btn.addEventListener('mouseleave', clearRelationHighlights);
-    btn.addEventListener('focus', () => highlightRelations(course.id));
+    btn.addEventListener('mouseenter', () => {
+      if (supportsHover()) highlightRelations(course.id);
+    });
+    btn.addEventListener('mouseleave', () => {
+      if (supportsHover()) clearRelationHighlights();
+    });
+    btn.addEventListener('focus', () => {
+      if (btn.matches(':focus-visible')) highlightRelations(course.id);
+    });
     btn.addEventListener('blur', clearRelationHighlights);
 
     return btn;
@@ -443,7 +453,9 @@
     saveJSON(STORAGE_KEY_STATUS, statusMap);
     updateAllCards();
     updateStats();
-    highlightRelations(courseId);
+    if (supportsHover()) {
+      highlightRelations(courseId);
+    }
 
     announce(`${course.name}: marcado como ${next === 'approved' ? 'aprobado' : 'pendiente'}.`);
   }
@@ -457,7 +469,9 @@
     saveJSON(STORAGE_KEY_STATUS, statusMap);
     updateAllCards();
     updateStats();
-    highlightRelations(courseId);
+    if (supportsHover()) {
+      highlightRelations(courseId);
+    }
 
     announce(`${course.name}: marcado como ${next === 'in_progress' ? 'en curso' : 'pendiente'}.`);
   }

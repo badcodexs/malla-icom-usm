@@ -56,8 +56,10 @@ body {
   background-color: var(--bg-page);
   color: var(--text-main);
   font-family: var(--font-sans);
-  min-block-size: 100dvh;
+  min-inline-size: 1280px;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -77,7 +79,7 @@ body {
 
 .page-title {
   margin: 0;
-  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #262626;
@@ -160,11 +162,8 @@ body {
 /* ================= GRILLA DE LA MALLA (7 FILAS COMPACTAS) ================= */
 .malla-scroll-container {
   inline-size: 100%;
-  overflow-x: auto;
-  scrollbar-gutter: stable;
-  padding-inline: 0.9rem;
+  padding-inline: 1rem;
   padding-block: 0.2rem 0.35rem;
-  flex: 1 0 auto;
 }
 
 .malla-grid {
@@ -172,7 +171,7 @@ body {
   grid-template-columns: repeat(10, minmax(120px, 1fr));
   gap: 0.4rem;
   max-inline-size: 1420px;
-  min-inline-size: 1220px;
+  min-inline-size: 1240px;
   margin-inline: auto;
   align-items: start;
 }
@@ -239,10 +238,12 @@ body {
   user-select: none;
 }
 
-.course-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
-  z-index: 4;
+@media (hover: hover) and (pointer: fine) {
+  .course-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+    z-index: 4;
+  }
 }
 
 .course-card:focus-visible {
